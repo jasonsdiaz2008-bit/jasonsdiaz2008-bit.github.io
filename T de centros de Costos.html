@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Técnico de centro de costos</title>
+    <style>
+        /* (El CSS se mantiene igual) */
+        @keyframes moverFondo {
+            0% { background-position: 0% center; }
+            50% { background-position: 100% center; }
+            100% { background-position: 0% center; }
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: rgb(129, 180, 182);
+            background-image: url("IMAGENES/CONADI.png"); 
+            background-repeat: no-repeat;
+            background-size: 1200px;
+            background-position: 0% center;
+            animation: moverFondo 30s linear infinite;
+            
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background-color: rgba(60, 56, 56, 0.2); 
+            padding: 40px; border-radius: 18px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); 
+            text-align: center; width: 500px; transition: transform 0.3s ease-in-out;
+        }
+        .container:hover { transform: translateY(-8px); }
+        .container h2 { margin-bottom: 20px; color: #ffffff; font-size: 1.6em; font-weight: 600; }
+        .container h3 { margin-bottom: 15px; color: #ffffff; font-size: 1.3em; }
+        textarea {
+            width: 100%; height: 100px; margin-bottom: 15px; padding: 12px; 
+            border-radius: 10px; border: 1px solid #ccc; resize: none; font-size: 1em;
+        }
+        label { display: block; margin-bottom: 15px; font-size: 1em; }
+        a {
+            display: block; margin-top: 10px; text-decoration: none; color: white; 
+            background: #4CAF50; padding: 12px; border-radius: 10px; font-weight: bold;
+            pointer-events: none; opacity: 0.6;
+        }
+        a:hover { background: #43a047; }
+        iframe {
+            width: 100%; height: 300px; border: 2px solid #a8dadc; margin-bottom: 20px; 
+            border-radius: 12px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Técnico de centro de costos</h2>
+        <h3>Documento recibido</h3>
+        <iframe id="visorPDF"></iframe>
+        
+        <h4 style="color: #ffffff; text-align: left; margin-bottom: 5px;">CORRECCIONES ANTERIORES</h4>
+        <textarea id="comentarioAnterior" readonly></textarea>
+
+        <h4 style="color: #ffffff; text-align: left; margin-bottom: 5px;">AÑADIR NUEVAS CORRECCIONES</h4>
+        <textarea id="comentario" placeholder="Escribe tus correcciones..."></textarea>
+
+        <label>
+            <input type="checkbox" id="revisado"> He revisado la información
+        </label>
+        
+        <a id="enviar" href= "Manual de Normas y Procedimientos - CONADI.HTML" onclick="return enviarComentario();">Enviar a Manual de Normas y Procedimientos - CONADI</a>
+    </div>
+    
+    <script>
+        const pdfData = localStorage.getItem("pdfGenerado");
+        if (pdfData) {
+            document.getElementById("visorPDF").src = pdfData;
+        } else {
+            document.getElementById("visorPDF").outerHTML = "<p style='color:red;'>No se recibió ningún documento.</p>";
+        }
+
+        const checkbox = document.getElementById('revisado');
+        const enviarLink = document.getElementById('enviar');
+        const comentarioNuevo = document.getElementById('comentario');
+        const comentarioAnterior = document.getElementById('comentarioAnterior');
+
+        const comentarioRecibido = localStorage.getItem("comentarioEnviado");
+        if (comentarioRecibido) {
+            comentarioAnterior.value = comentarioRecibido;
+        } else {
+            comentarioAnterior.placeholder = "No hay correcciones anteriores.";
+        }
+        
+        localStorage.removeItem("comentarioEnviado");
+
+        checkbox.addEventListener('change', () => {
+            if(checkbox.checked){
+                enviarLink.style.pointerEvents = 'auto';
+                enviarLink.style.opacity = '1';
+            } else {
+                enviarLink.style.pointerEvents = 'none';
+                enviarLink.style.opacity = '0.6';
+            }
+        });
+
+        function enviarComentario(){
+            if(!checkbox.checked){
+                alert("Debes marcar la casilla de revisión antes de enviar.");
+                return false;
+            }
+            // Guarda el contenido del nuevo textarea en localStorage con una nueva clave
+            localStorage.setItem("comentarioCompras", comentarioNuevo.value);
+            return true;
+        }
+    </script>
+</body>
+</html>

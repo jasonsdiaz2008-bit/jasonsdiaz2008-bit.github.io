@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Manual de Normas - CONADI</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Botón de correo */
+.go-to-mail {
+  text-align: center;
+  margin: 25px 0;
+}
+
+.btn-mail {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 28px;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  color: var(--color-white);
+  font-size: 1.1rem;
+  font-weight: 600;
+  border-radius: 12px;
+  text-decoration: none;
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+}
+
+.btn-mail i {
+  margin-right: 10px;
+  font-size: 1.2rem;
+}
+
+.btn-mail:hover {
+  background: linear-gradient(135deg, var(--color-accent), var(--color-secondary));
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+    :root {
+      --color-primary: #83abaa;
+      --color-secondary: #434651;
+      --color-accent: #b2ddd4;
+      --color-background: #FFF9F0;
+      --color-text: #2D3748;
+      --color-light: #efefef;
+      --color-white: #FFFFFF;
+      --color-dark: #1A202C;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      --transition: all 0.3s ease;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+    
+    body {
+      background-color: var(--color-background);
+      color: var(--color-text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    /* Header con efecto de partículas */
+    .particles-header {
+      position: relative;
+      background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+      color: var(--color-white);
+      padding: 30px 0;
+      text-align: center;
+      border-radius: 0 0 20px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 40px;
+      overflow: hidden;
+    }
+    
+    .header-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+    
+    .logo {
+      display: flex;
+      align-items: center;
+    }
+    
+    .logo-icon {
+      font-size: 3rem;
+      margin-right: 20px;
+      animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+    
+    h1 {
+      font-size: 2.8rem;
+      margin-bottom: 10px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    }
+    
+    .subtitle {
+      font-size: 1.3rem;
+      opacity: 0.9;
+    }
+    
+    .document-counter {
+      text-align: right;
+      background: linear-gradient(135deg, var(--color-secondary), var(--color-accent));
+      color: var(--color-white);
+      padding: 15px;
+      border-radius: 15px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .document-counter:before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: rgba(255, 255, 255, 0.1);
+      transform: rotate(45deg);
+      animation: shine 3s infinite;
+    }
+    
+    @keyframes shine {
+      0% { left: -100%; }
+      20% { left: 100%; }
+      100% { left: 100%; }
+    }
+    
+    .counter-number {
+      font-size: 2.5rem;
+      font-weight: bold;
+      margin: 10px 0;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    }
+    
+    /* Input de escaneo */
+    #scannerInput {
+      width: 100%;
+      padding: 15px;
+      margin: 20px 0;
+      border: 2px dashed var(--color-accent);
+      border-radius: 10px;
+      background-color: var(--color-light);
+      color: var(--color-text);
+      font-size: 1rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    
+    #scannerInput:hover {
+      background-color: var(--color-accent);
+      color: var(--color-white);
+    }
+    
+    .content {
+      display: flex;
+      gap: 30px;
+      margin-bottom: 40px;
+    }
+    
+    /* Sidebar mejorado */
+    .sidebar {
+      flex: 1;
+      background: linear-gradient(to bottom, var(--color-white), var(--color-light));
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 20px;
+      height: fit-content;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    
+    .sidebar::-webkit-scrollbar {
+      width: 6px;
+    }
+    
+    .sidebar::-webkit-scrollbar-thumb {
+      background: var(--color-accent);
+      border-radius: 10px;
+    }
+    
+    .sidebar h2 {
+      color: var(--color-primary);
+      margin-bottom: 25px;
+      padding-bottom: 15px;
+      border-bottom: 2px solid var(--color-accent);
+      font-size: 1.5rem;
+      position: relative;
+    }
+    
+    .sidebar h2:after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 50px;
+      height: 2px;
+      background: var(--color-secondary);
+    }
+    
+    .nav-links {
+      list-style: none;
+    }
+    
+    .nav-links li {
+      margin-bottom: 12px;
+      position: relative;
+    }
+    
+    .nav-links a {
+      display: flex;
+      align-items: center;
+      padding: 15px;
+      background-color: var(--color-light);
+      color: var(--color-text);
+      text-decoration: none;
+      border-radius: 12px;
+      transition: var(--transition);
+      font-weight: 500;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .nav-links a:before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+      transition: var(--transition);
+    }
+    
+    .nav-links a:hover:before {
+      left: 100%;
+    }
+    
+    .nav-links a:hover, .nav-links a.active {
+      background: linear-gradient(135deg, var(--color-secondary), var(--color-accent));
+      color: var(--color-white);
+      transform: translateX(8px);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    .nav-links i {
+      margin-right: 12px;
+      font-size: 1.2rem;
+    }
+    
+    /* Contenido principal mejorado */
+    .main-content {
+      flex: 3;
+      background: linear-gradient(to bottom, var(--color-white), var(--color-background));
+      border-radius: 20px;
+      padding: 35px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .main-content:before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 150px;
+      height: 150px;
+      background: linear-gradient(135deg, var(--color-accent), transparent);
+      border-radius: 0 0 0 100px;
+      z-index: 0;
+    }
+    
+    .page-title {
+      color: var(--color-primary);
+      margin-bottom: 25px;
+      padding-bottom: 15px;
+      border-bottom: 2px solid var(--color-light);
+      font-size: 2rem;
+      position: relative;
+      z-index: 1;
+    }
+    
+    .page-title:after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 80px;
+      height: 2px;
+      background: var(--color-secondary);
+    }
+    
+    .procedure-info {
+      margin-bottom: 30px;
+      padding: 20px;
+      background: linear-gradient(to right, var(--color-background), var(--color-light));
+      border-radius: 15px;
+      border-left: 5px solid var(--color-accent);
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    }
+    
+    .procedure-table-container {
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      margin: 25px 0;
+      position: relative;
+      z-index: 1;
+    }
+    
+    .procedure-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    
+    .procedure-table th {
+      background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+      color: var(--color-white);
+      padding: 18px;
+      text-align: left;
+      font-weight: 600;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .procedure-table th:after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transform: translateX(-100%);
+    }
+    
+    .procedure-table tr:hover th:after {
+      animation: tableShine 1.5s;
+    }
+    
+    @keyframes tableShine {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+    
+    .procedure-table td {
+      padding: 18px;
+      border-bottom: 1px solid var(--color-light);
+      transition: var(--transition);
+    }
+    
+    .procedure-table tr {
+      background-color: var(--color-white);
+      transition: var(--transition);
+    }
+    
+    .procedure-table tr:nth-child(even) {
+      background-color: var(--color-light);
+    }
+    
+    .procedure-table tr:hover {
+      background-color: #fff4e6;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    /* PDF Viewer */
+    .pdf-viewer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin: 25px 0;
+      position: relative;
+      z-index: 1;
+    }
+    
+    .pdf-viewer iframe,
+    .pdf-viewer img {
+      border: 1px solid var(--color-light);
+      border-radius: 10px;
+      width: 100%;
+      max-width: 400px;
+      height: 300px;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+    }
+    
+    .pdf-viewer iframe:hover,
+    .pdf-viewer img:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 25px rgba(0, 0, 0, 0.1);
+    }
+    
+    /* Textarea */
+    #comentario {
+      width: 100%;
+      height: 120px;
+      margin: 25px 0;
+      border: 2px solid var(--color-light);
+      border-radius: 15px;
+      padding: 15px;
+      background-color: var(--color-background);
+      color: var(--color-text);
+      font-size: 1rem;
+      resize: vertical;
+      transition: var(--transition);
+      position: relative;
+      z-index: 1;
+    }
+    
+    #comentario:focus {
+      outline: none;
+      border-color: var(--color-accent);
+      box-shadow: 0 0 0 3px rgba(251, 177, 60, 0.3);
+    }
+    
+    /* Navegación */
+    .navigation-buttons {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 40px;
+      position: relative;
+      z-index: 1;
+      gap: 15px;
+    }
+    
+    .navigation-buttons select {
+      flex: 1;
+      padding: 16px;
+      background: linear-gradient(to right, var(--color-light), var(--color-background));
+      color: var(--color-text);
+      border: 2px solid var(--color-accent);
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: var(--shadow);
+    }
+    
+    .navigation-buttons select:hover {
+      background: linear-gradient(to right, var(--color-accent), var(--color-secondary));
+      color: var(--color-white);
+      transform: translateY(-3px);
+    }
+    
+    .navigation-buttons select:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(251, 177, 60, 0.3);
+    }
+    
+    footer {
+      text-align: center;
+      padding: 30px;
+      margin-top: 50px;
+      background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+      color: var(--color-white);
+      border-radius: 20px 20px 0 0;
+      box-shadow: var(--shadow);
+    }
+    
+    /* Partículas */
+    .particle {
+      position: absolute;
+      background-color: rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+    }
+    .btn-seccion {
+  display: inline-flex;
+  align-items: center;
+  padding: 14px 24px;
+  background: linear-gradient(135deg, #a0b7cd, #293b69);
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border-radius: 12px;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+}
+
+.btn-seccion i {
+  margin-right: 10px;
+  font-size: 1.2rem;
+}
+
+.btn-seccion:hover {
+  background: linear-gradient(135deg, #8fd1e7, #d1e1f2);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+}
+
+    /* Numeración lateral */
+    .page-numbers {
+      position: fixed;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 100;
+    }
+    
+    .page-number {
+      width: 35px;
+      height: 35px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+      color: white;
+      border-radius: 50%;
+      font-weight: bold;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    
+    .page-number:hover {
+      transform: scale(1.1);
+      background: linear-gradient(135deg, var(--color-secondary), var(--color-accent));
+    }
+    
+    .page-number.active {
+      background: linear-gradient(135deg, var(--color-accent), var(--color-secondary));
+      transform: scale(1.15);
+    }
+    
+    /* Responsive */
+    @media (max-width: 1100px) {
+      .content {
+        flex-direction: column;
+      }
+      
+      .sidebar {
+        position: static;
+        max-height: none;
+      }
+      
+      .header-flex {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+      }
+      
+      .document-counter {
+        text-align: center;
+      }
+      
+      .page-numbers {
+        display: none;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 2.2rem;
+      }
+      
+      .subtitle {
+        font-size: 1.1rem;
+      }
+      
+      .navigation-buttons {
+        flex-direction: column;
+      }
+      
+      .procedure-table {
+        display: block;
+        overflow-x: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header con partículas -->
+  <header class="particles-header" id="animated-header">
+    <div class="container header-flex">
+      <div class="logo">
+        <div class="logo-icon"><i class="fas fa-file-contract"></i></div>
+        <div>
+          <h1>Manual de Normas y Procedimientos</h1>
+          <p class="subtitle">CONADI - Consejo Nacional para la Atención de las Personas con Discapacidad</p>
+        </div>
+      </div>
+      <div class="document-counter">
+        <h3><i class="fas fa-file-alt"></i> Documentos Procesados</h3>
+        <div class="counter-number" id="docCounter">000</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <label for="scannerInput"><strong>Escanear documento:</strong></label>
+    <input type="file" id="scannerInput" accept=".pdf,image/*" multiple />
+  </div>
+
+  <div class="container">
+    <div class="content">
+      <div class="sidebar">
+        <h2>Departamentos</h2>
+        <ul class="nav-links">
+          
+          <!-- Aquí va el botón con el enlace -->
+  <a href="Direccion o Departamento o unidad solicitante.html" class="btn-seccion">
+    <i class="fas fa-database"></i> Direccion, Departamento o unidad Solicitante
+  </a> 
+  
+  
+  <a href="T de centros de Costos.html" class="btn-seccion">
+    <i class="fas fa-database"></i> Tecnico de centro de costos
+  </a>
+
+  <a href="Jefe de Departamentos de Compras.html" class="btn-seccion">
+    <i class="fas fa-database"></i> Jefe de Departamentos de Compras
+  </a>
+
+  <a href="Director Administrativo.html" class="btn-seccion">
+    <i class="fas fa-database"></i> Director Administrativo
+  </a>
+
+  <a href="Jefe de Departamentos de Compras.html" class="btn-seccion">
+    <i class="fas fa-database"></i> Jefe de Departamentos de Compras
+  </a>
+          
+  <a href="Tecnicos de Compras.html" class="btn-seccion">
+    <i class="fas fa-database"></i> Tecnico de Compras 
+  </a> 
+
+  <a href="Jefe de Departamentos de Compras.html" class="btn-seccion">
+    <i class="fas fa-database"></i> Jefe de Departamentos de Compras
+  </a>
+
+  <a href="Tecnicos de Compras.html" class="btn-seccion">
+    <i class="fas fa-database"></i> Tecnico de Compras 
+  </a> 
+
+  <a href="Direccion o Departamento o unidad solicitante.html" class="btn-seccion">
+    <i class="fas fa-database"></i> Direccion, Departamento o unidad Solicitante
+  </a> 
+   
+  <a href="Tecnicos de Compras.html" class="btn-seccion">
+    <i class="fas fa-database"></i> Tecnico de Compras 
+  </a> 
+
+  <a href="T de centros de Costos.html" class="btn-seccion">
+    <i class="fas fa-database"></i> Tecnico de centro de costos
+  </a>
+
+  <a href="Tecnicos de Compras.html" class="btn-seccion">
+    <i class="fas fa-database"></i> Tecnico de Compras 
+  </a> 
+  
+  <a href="Jefe de Departamentos de Compras.html" class="btn-seccion">
+    <i class="fas fa-database"></i> Jefe de Departamentos de Compras
+  </a>
+
+  <a href="Tecnicos de Compras.html" class="btn-seccion">
+    <i class="fas fa-database"></i> Tecnico de Compras 
+  </a> 
+
+  <a href="Jefe de Departamentos de Compras.html" class="btn-seccion">
+    <i class="fas fa-database"></i> Jefe de Departamentos de Compras
+  </a>
+
+  <a href="Tecnicos de Compras.html" class="btn-seccion">
+    <i class="fas fa-database"></i> Tecnico de Compras 
+  </a>
+
+  <a href="Director Administrativo.html" class="btn-seccion">
+    <i class="fas fa-database"></i> Director Administrativo
+  </a>
+
+  <a href="Tecnicos de Compras.html" class="btn-seccion">
+    <i class="fas fa-database"></i> Tecnico de Compras 
+  </a>
+
+  <a href="Departamento de Presupuesto.html" class="btn-seccion">
+    <i class="fas fa-database"></i> Dep. de Presupuesto 
+  </a>
+          
+  <a href="Tecnicos de Compras.html" class="btn-seccion">
+    <i class="fas fa-database"></i> Tecnico de Compras 
+  </a>
+
+  <a href="Jefe de Departamentos de Compras.html" class="btn-seccion">
+    <i class="fas fa-database"></i> Jefe de Departamentos de Compras
+  </a>
+          
+  <a href="Direccion Administrativa.html" class="btn-seccion">
+    <i class="fas fa-database"></i> Direccion Administrativa
+  </a>
+         
+  <a href="Jefe de Departamentos de Compras.html" class="btn-seccion">
+    <i class="fas fa-database"></i> Jefe de Departamentos de Compras
+  </a>
+
+  <a href="Director Administrativo.html" class="btn-seccion">
+    <i class="fas fa-database"></i> Director Administrativo
+  </a>
+
+
+  <a href="Jefe de Departamentos de Compras.html" class="btn-seccion">
+    <i class="fas fa-database"></i> Jefe de Departamentos de Compras
+  </a>
+
+        </ul>
+      </div>
+
+      <div class="main-content">
+        <h2 class="page-title">Modalidad de compra: "Baja Cuantía"</h2>
+
+        <div class="procedure-info">
+          <p><strong><i class="fas fa-money-bill-wave"></i> Monto:</strong> De Q.0.01 hasta Q.25,000.00</p>
+          <p><strong><i class="fas fa-footprints"></i> Número de pasos:</strong> 16</p>
+          <p><strong><i class="fas fa-info-circle"></i> Definición:</strong> Adquisición directa de bienes, suministros, obras y servicios, exceptuada de los requerimientos de los procesos competitivos de las demás modalidades de adquisición pública.</p>
+        </div>
+
+        <h3><i class="fas fa-list-ol"></i> Procedimiento</h3>
+        <div class="procedure-table-container">
+          <table class="procedure-table">
+            <thead>
+              <tr>
+                <th>No.</th>
+                <th>Responsable</th>
+                <th>Actividad</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td>Usuario</td>
+                <td>Solicitud de compra</td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td>Jefe de Departamento</td>
+                <td>Aprobación de la solicitud</td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td>Unidad de Adquisiciones</td>
+                <td>Verificación de disponibilidad presupuestaria</td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td>Unidad de Adquisiciones</td>
+                <td>Cotización a tres proveedores</td>
+              </tr>
+              <tr>
+                <td>5</td>
+                <td>Unidad de Adquisiciones</td>
+                <td>Análisis de ofertas</td>
+              </tr>
+              <tr>
+                <td>6</td>
+                <td>Unidad de Adquisiciones</td>
+                <td>Selección del proveedor</td>
+              </tr>
+              <tr>
+                <td>7</td>
+                <td>Unidad de Adquisiciones</td>
+                <td>Elaboración de orden de compra</td>
+              </tr>
+              <tr>
+                <td>8</td>
+                <td>Jefe de Adquisiciones</td>
+                <td>Aprobación de orden de compra</td>
+              </tr>
+              <tr>
+                <td>9</td>
+                <td>Proveedor</td>
+                <td>Entrega de bienes/servicios</td>
+              </tr>
+              <tr>
+                <td>10</td>
+                <td>Usuario</td>
+                <td>Recepción y verificación</td>
+              </tr>
+              <tr>
+                <td>11</td>
+                <td>Usuario</td>
+                <td>Conformidad de recepción</td>
+              </tr>
+              <tr>
+                <td>12</td>
+                <td>Contabilidad</td>
+                <td>Verificación documental</td>
+              </tr>
+              <tr>
+                <td>13</td>
+                <td>Contabilidad</td>
+                <td>Registro contable</td>
+              </tr>
+              <tr>
+                <td>14</td>
+                <td>Tesorería</td>
+                <td>Programación de pago</td>
+              </tr>
+              <tr>
+                <td>15</td>
+                <td>Tesorería</td>
+                <td>Emisión de cheque/transferencia</td>
+              </tr>
+              <tr>
+                <td>16</td>
+                <td>Archivo</td>
+                <td>Guardar documentación</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3><i class="fas fa-file-pdf"></i> Documentos Escaneados</h3>
+        <div class="pdf-viewer" id="pdfViewer"></div>
+
+        <textarea id="comentario" placeholder="Escribe aquí tu comentario..."></textarea>
+
+        <!-- Botón para ir a la página de Correo -->
+        <div class="go-to-mail">
+          <a href="Correo Lic.html" class="btn-mail">
+            <i class="fas fa-envelope"></i> Enviar por Correo
+          </a>
+        </div>
+        
+        
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <p>© 2023 CONADI - Consejo Nacional para la Atención de las Personas con Discapacidad</p>
+      <p>1a avenida 4-18, Zona 1, Ciudad de Guatemala, Guatemala, C.A. | PBX: 25016800</p>
+    </div>
+  </footer>
+
+  <script>
+    // Crear partículas para el header
+    function createParticles() {
+      const header = document.getElementById('animated-header');
+      const particleCount = 20;
+      
+      for (let i = 0; i < particleCount; i++) {
+        const particle = document.createElement('div');
+        particle.classList.add('particle');
+        
+        const size = Math.random() * 10 + 5;
+        particle.style.width = `${size}px`;
+        particle.style.height = `${size}px`;
+        
+        particle.style.left = `${Math.random() * 100}%`;
+        particle.style.top = `${Math.random() * 100}%`;
+        
+        particle.style.animation = `moveParticle ${Math.random() * 10 + 10}s linear infinite`;
+        
+        header.appendChild(particle);
+      }
+      
+      // Añadir estilos para la animación de partículas
+      const style = document.createElement('style');
+      style.textContent = `
+        @keyframes moveParticle {
+          0% {
+            transform: translate(0, 0);
+            opacity: 0;
+          }
+          10% {
+            opacity: 1;
+          }
+          90% {
+            opacity: 1;
+          }
+          100% {
+            transform: translate(${Math.random() * 100 - 50}px, ${Math.random() * 100 - 50}px);
+            opacity: 0;
+          }
+        }
+      `;
+      document.head.appendChild(style);
+    }
+    
+    // Inicializar cuando el DOM esté cargado
+    document.addEventListener('DOMContentLoaded', function() {
+      createParticles();
+      
+      const pdfViewer = document.getElementById('pdfViewer');
+      const scannerInput = document.getElementById('scannerInput');
+      let docCount = 0;
+      
+      // Función para manejar la subida de archivos
+scannerInput.addEventListener('change', (e) => {
+  const files = Array.from(e.target.files);
+
+  files.forEach(file => {
+    const url = URL.createObjectURL(file);
+
+    if (file.type === "application/pdf") {
+      // Mostrar PDF en iframe
+      const iframe = document.createElement('iframe');
+      iframe.src = url;
+      iframe.width = "100%";
+      iframe.height = "300px";
+      iframe.style.border = "none";
+      iframe.style.borderRadius = "10px";
+      iframe.style.marginBottom = "10px";
+      iframe.style.boxShadow = "var(--shadow)";
+      pdfViewer.appendChild(iframe);
+
+    } else if (file.type.startsWith("image/")) {
+      // Mostrar imagen directamente en iframe (para poder imprimir igual que PDF)                                                                           
+      const iframe = document.createElement('iframe');
+      iframe.src = url;
+      iframe.width = "100%";
+      iframe.height = "300px";
+      iframe.style.border = "none";
+      iframe.style.borderRadius = "10px";
+      iframe.style.marginBottom = "10px";
+      iframe.style.boxShadow = "var(--shadow)";
+      pdfViewer.appendChild(iframe);
+    }
+
+    // Actualizar contador
+    docCount++;
+    document.getElementById('docCounter').textContent = docCount.toString().padStart(3, '0');
+  });
+});
+
+      
+      // Navegación entre departamentos
+      const prevSelect = document.getElementById('prevSelect');
+      const nextSelect = document.getElementById('nextSelect');
+      
+      prevSelect.addEventListener('change', function() {
+        alert(`Navegando al departamento: ${this.value}`);
+      });
+      
+      nextSelect.addEventListener('change', function() {
+        alert(`Navegando al departamento: ${this.value}`);
+      });
+      
+      
+      // Navegación por números de página
+      const pageNumbers = document.querySelectorAll('.page-number');
+      
+      pageNumbers.forEach(number => {
+        number.addEventListener('click', function() {
+          // Remover clase activa de todos los números
+          pageNumbers.forEach(n => n.classList.remove('active'));
+          
+          // Agregar clase activa al número seleccionado
+          this.classList.add('active');
+          
+          // Aquí puedes implementar la lógica para navegar a la página específica
+          const page = this.getAttribute('data-page');
+          alert(`Navegando a la página ${page} del documento`);
+          
+          // Scroll suave hacia arriba para simular cambio de página
+          window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+          });
+          
+const fileInput = document.getElementById('fileInput');
+const imagePreview = document.getElementById('image-preview');
+const pdfFileName = "documento_escaneado.pdf"; 
+
+fileInput.addEventListener('change', function(event) {
+    const file = event.target.files[0];
+    if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            imagePreview.src = e.target.result;
+            imagePreview.style.display = 'block';
+
+            // 🔥 GUARDAMOS LA IMAGEN EN LOCALSTORAGE
+            localStorage.setItem("imagenSubida", e.target.result);
+        };
+        reader.readAsDataURL(file);
+    }
+});
+
+function convertirYEnviar() {
+    if (imagePreview.style.display === 'none') {
+        alert("Por favor, selecciona una imagen primero.");
+        return;
+    }
+
+    html2canvas(imagePreview).then(canvas => {
+        const imgData = canvas.toDataURL('image/png');
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF('p', 'mm', 'a4');
+
+        const imgWidth = 210;
+        const pageHeight = 297;
+        const imgHeight = canvas.height * imgWidth / canvas.width;
+        let heightLeft = imgHeight;
+        let position = 0;
+
+        doc.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+        heightLeft -= pageHeight;
+
+        while (heightLeft >= 0) {
+            position = heightLeft - imgHeight;
+            doc.addPage();
+            doc.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+            heightLeft -= pageHeight;
+        }
+
+        // 🔥 TAMBIÉN GUARDAMOS EL PDF EN LOCALSTORAGE
+        const pdfData = doc.output("datauristring");
+        localStorage.setItem("pdfGenerado", pdfData);
+
+        doc.save(pdfFileName);                  
+
+        const subject = encodeURIComponent("Documento Escaneado");
+        const body = encodeURIComponent("Adjunto encontrará el documento escaneado en formato PDF. Saludos.");
+        const mailtoLink = `mailto:?subject=${subject}&body=${body}`;
+        window.open(mailtoLink, '_self');
+
+        alert("El PDF se ha descargado. Por favor, adjúntalo en tu correo.");
+    });
+}
+
+          // Función para validar y guardar el comentario
+        function enviarComentario(){
+            if(!checkbox.checked){
+                alert("Debes marcar la casilla de revisión antes de enviar.");
+                return false;
+            }
+            // Guarda el contenido del textarea en localStorage
+            localStorage.setItem("comentarioEnviado", comentario.value);
+            return true;
+        }
+        });
+      });
+    });
+  </script>  
+   
+</body>
+</html>

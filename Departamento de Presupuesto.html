@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Dep. de presopuesto</title>
+    <style>
+        /* (El CSS se mantiene igual) */
+        @keyframes moverFondo {
+            0% { background-position: 0% center; }
+            50% { background-position: 100% center; }
+            100% { background-position: 0% center; }
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: rgb(129, 180, 182);
+            background-image: url("IMAGENES/CONADI.png");
+            background-repeat: no-repeat;
+            background-size: 1200px;
+            background-position: 0% center;
+            animation: moverFondo 30s linear infinite;
+            
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        
+        .container {
+            background-color: rgba(60, 56, 56, 0.2); 
+            padding: 60px;
+            border-radius: 18px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 400px;
+            transition: transform 0.3s ease-in-out;
+        }
+        .container:hover { transform: translateY(-8px); }
+        .container h2 { margin-bottom: 40px; color: #f9f9f9; font-size: 1.5em; font-weight: 600; }
+        .container h3 { margin-bottom: 15px; color: #ffffff; font-size: 1.3em; }
+        textarea { width: 100%; height: 100px; margin-bottom: 15px; padding: 12px; border-radius: 10px; border: 1px solid #ccc; resize: none; font-size: 1em; }
+        label { display: block; margin-bottom: 15px; font-size: 1em; }
+        button {
+            width: 100%; padding: 20px; background-color: #4CAF50; color: #fff; border: none; border-radius: 10px; font-size: 1.5em; font-weight: bold; cursor: pointer; transition: background-color 0.3s, transform 0.2s;
+        }
+        button:disabled { background: #999; cursor: not-allowed; }
+        button:hover:enabled { background-color: #43a047; transform: scale(1.02); }
+        iframe { width: 100%; height: 300px; border: 2px solid #a8dadc; margin-bottom: 20px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.08); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Dep. de presopuesto</h2>
+        <h3>Documento recibido</h3>
+        <iframe id="visorPDF"></iframe>
+
+        <h4 style="color: #ffffff; text-align: left; margin-bottom: 5px;">CORRECCIONES RECIBIDAS</h4>
+        <textarea id="comentarioAnterior" readonly></textarea>
+        
+        <label>
+            <input type="checkbox" id="revisado"> He revisado la información
+        </label>
+        
+        <button id="enviar" disabled>Enviar correo a Manual de Normas y Procedimientos - CONADI</button>
+    </div>
+
+    <script>
+        const pdfData = localStorage.getItem("pdfGenerado");
+        if (pdfData) {
+            document.getElementById("visorPDF").src = pdfData;
+        } else {
+            document.getElementById("visorPDF").outerHTML = "<p style='color:red;'>No se recibió ningún documento.</p>";
+        }
+
+        const checkbox = document.getElementById('revisado');
+        const boton = document.getElementById('enviar');
+        const comentarioAnterior = document.getElementById('comentarioAnterior');
+
+        // Lee el comentario guardado de la página anterior y lo muestra
+        const comentarioRecibido = localStorage.getItem("comentarioJefe");
+        if (comentarioRecibido) {
+            comentarioAnterior.value = comentarioRecibido;
+        } else {
+            comentarioAnterior.placeholder = "No hay correcciones anteriores.";
+        }
+
+        // Limpia el comentario de localStorage para no sobrecargar
+        localStorage.removeItem("comentarioJefe");
+
+        // Activar/desactivar botón según checkbox
+        checkbox.addEventListener('change', () => {
+            boton.disabled = !checkbox.checked;
+        });
+
+        // Al hacer clic, se envía el comentario recibido a la siguiente página
+        boton.addEventListener('click', () => {
+            localStorage.setItem("comentarioTecnico", comentarioAnterior.value);
+            window.location.href = "Manual de Normas y Procedimientos - CONADI.html";
+        });
+    </script>
+</body>
+</html>
